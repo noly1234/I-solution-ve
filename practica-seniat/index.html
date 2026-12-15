@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Práctica Diplomado SENIAT</title>
-<meta name="claude:search" content="Cuestionario de práctica de 20 preguntas de selección simple sobre los Módulos I a IX de un diplomado de fiscalización tributaria venezolana: ética pública, derecho constitucional tributario, Código Orgánico Tributario, ISLR, IVA, VEN-NIF, sanciones y auditoría digital. Cada respuesta se corrige al instante con su explicación y base legal, y la puntuación se lleva por módulo. Es un test o examen de repaso tipo quiz.">
+<meta name="claude:search" content="Cuestionario de práctica con rondas de 20 preguntas al azar, tomadas de un banco de 200, de selección simple sobre los Módulos I a IX de un diplomado de fiscalización tributaria venezolana: ética pública, derecho constitucional tributario, Código Orgánico Tributario, ISLR, IVA, VEN-NIF, sanciones y auditoría digital. Cada respuesta se corrige al instante con su explicación y base legal, y la puntuación se lleva por módulo. Es un test o examen de repaso tipo quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -16,6 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Frankl
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:860px;margin:0 auto}
 h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px}
+.rd{font-weight:600;color:var(--claret)!important;margin:0 0 8px!important}
 header p{margin:0;color:var(--soft);max-width:62ch}
 #bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);padding:12px max(5vw,16px)}
 #bar .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
@@ -53,71 +54,73 @@ footer{font-size:13px;color:var(--soft)}
 <body>
 <header class="band"><div class="wrap">
 <h1>Práctica: 20 preguntas, Módulos I a IX</h1>
-<p>Elige una opción en cada pregunta: se corrige al momento con la explicación y la base legal. Cuando el material del curso y otra fuente difieren, la respuesta sigue lo que el resumen indica para el examen.</p>
+<p id="round" class="rd"></p>
+<p>Cada ronda toma 20 preguntas al azar de un banco de 200, al menos dos por módulo y sin repetir hasta agotar el banco. Elige una opción: se corrige al momento con la explicación y la base legal. Cuando el material del curso y otra fuente difieren, la respuesta sigue lo que el resumen indica para el examen.</p>
 <div id="mods"></div>
 </div></header>
 <div id="bar"><div class="wrap">
 <span id="score">0 / 20</span>
 <div id="meter" aria-hidden="true"></div>
-<button id="reset" type="button">Reiniciar</button>
+<button id="reset" type="button">Nuevas preguntas</button>
 </div></div>
 <main class="band"><div class="wrap"><ol id="list"></ol></div></main>
 <section id="end" class="band"><div class="wrap">
 <h2 id="endT"></h2>
 <p id="endP"></p>
-<button id="again" type="button">Hacer la práctica otra vez</button>
+<button id="again" type="button">Siguiente ronda: 20 preguntas nuevas</button>
 </div></section>
 <footer class="band"><div class="wrap">Preguntas basadas en el Resumen consolidado v7 y el Análisis detallado v6 del diplomado, contrastadas con el COT 2020 (Gaceta Ext. 6.507).</div></footer>
+<script src="preguntas.js"></script>
 <script>
 {
-const Q=[
-{m:"I",t:"Ética",q:"En el perfil del nuevo fiscal, la dimensión de asesoría o relacional corresponde al…",o:["«Saber ser», con 6 competencias","«Saber hacer», con 5 competencias","«Saber», con 6 competencias","«Saber convivir», con 4 competencias"],c:1,e:"Ética = saber ser (6: honestidad, integridad, probidad, imparcialidad, justicia social, transparencia activa). Asesoría = saber hacer (5: empatía, comunicación efectiva, trabajo colaborativo, inteligencia emocional, liderazgo de servicio). Técnica = saber (6)."},
-{m:"I",t:"Ética",q:"A un fiscal le asignan la fiscalización de una empresa cuyo dueño es su primo. ¿Qué corresponde?",o:["Actuar con especial rigor para evitar sospechas","Esperar a que el contribuyente lo recuse","Abstenerse de inmediato, sin esperar a que se lo pidan","Consultar al primo si acepta su designación"],c:2,e:"El conflicto de intereses es el «germen de la corrupción»: la abstención es inmediata y de oficio, y aplica también con el enemigo. «La sangre no exime de la ley»."},
-{m:"II",t:"Constitucional",q:"La facultad de aplicar, exigir y determinar tributos, esencialmente reglada, es el…",o:["Poder tributario","Potestad tributaria","Competencia tributaria (según Palacios)","Autotutela legislativa"],c:1,e:"Poder tributario = crear, modificar o suprimir tributos por ley. Potestad = aplicar, exigir y determinar; es esencialmente reglada. Para Palacios, competencia = invertir lo recaudado; para Evans, la medida de la potestad en un órgano."},
-{m:"II",t:"Constitucional",q:"Una ley establece que cierta operación, que encuadra en el hecho imponible, queda dispensada del pago. Es un caso de…",o:["No sujeción","Exención","Remisión","Incobrabilidad"],c:1,e:"En la exención el hecho imponible sí ocurre, pero la ley dispensa el pago (COT art. 73, de pleno derecho). En la no sujeción nunca nace la obligación, porque el hecho no encaja en el hecho imponible."},
-{m:"II",t:"Constitucional",q:"Una ley tributaria no fija la fecha de su entrada en vigencia. Según el COT art. 8, rige…",o:["Desde su publicación en Gaceta Oficial","30 días continuos después de su publicación","60 días continuos después de su publicación","Desde el 1.º de enero del año siguiente"],c:2,e:"COT art. 8: si la ley no fija fecha, rige a los 60 días continuos de su publicación. Si regula tributos por períodos, se aplica desde el período que se inicie después de su vigencia."},
-{m:"III",t:"Administración",q:"¿Cuál es la naturaleza jurídica del SENIAT que debe usarse en el examen?",o:["Instituto autónomo con personalidad jurídica","Empresa del Estado","Servicio autónomo sin personalidad jurídica","Ente descentralizado territorial"],c:2,e:"El SENIAT es un servicio autónomo sin personalidad jurídica, con autonomía técnica, funcional y financiera. Una lámina dice lo contrario, pero prevalece la definición legal."},
-{m:"III",t:"Administración",q:"Una providencia se notifica por correo, a una persona adulta en el domicilio del contribuyente. ¿Cuándo surte efectos?",o:["El mismo día de la entrega","El día hábil siguiente","Al quinto día hábil siguiente","A los 10 días continuos"],c:2,e:"La notificación personal surte efectos el día hábil siguiente. Las demás formas (correo, persona adulta en el domicilio) surten efectos al quinto día hábil siguiente (COT arts. 171 a 178)."},
-{m:"IV",t:"Obligación",q:"«Te dono un carro si te gradúas.» Según el COT art. 38, ¿cuándo se entiende ocurrido el hecho imponible?",o:["Desde la celebración del acto","Al cumplirse la condición (graduación)","Al registrarse el documento de donación","Cuando el SENIAT lo determine"],c:1,e:"Es una condición suspensiva: el hecho imponible ocurre al cumplirse la condición. Con condición resolutoria, ocurre desde la celebración del acto. En caso de duda, se presume resolutoria."},
-{m:"IV",t:"Obligación",q:"Un contribuyente paga una cantidad que no cubre toda su deuda. Según la lámina oficial del Módulo IV, el pago se imputa en este orden:",o:["Tributo → intereses → sanciones","Intereses → tributo → sanciones","Sanciones → intereses → tributo","A prorrata entre los tres conceptos"],c:2,e:"La imputación sigue el orden sanciones → intereses → tributo, como indica la lámina oficial (tabla de diferencias entre fuentes del resumen)."},
-{m:"IV",t:"Obligación",q:"Sobre la prescripción tributaria, ¿cuál afirmación es correcta?",o:["Extingue la obligación y se declara de oficio","Extingue la acción, no la obligación, y debe invocarse","Se cuenta desde la fecha de la declaración","Su interrupción conserva el tiempo ya transcurrido"],c:1,e:"La prescripción extingue la acción (6 años; 10 en los supuestos del art. 56), se cuenta desde el 1.º de enero del año siguiente (art. 59) y debe invocarse. La interrupción reinicia el lapso; la suspensión conserva lo transcurrido."},
-{m:"V",t:"ISLR e IVA",q:"En una venta de bienes muebles, la obligación de IVA nace…",o:["Siempre con la emisión de la factura","Siempre con el pago","Con lo que ocurra primero entre factura, pago o entrega","Al presentar la declaración mensual"],c:2,e:"En la venta de muebles corporales, el hecho imponible del IVA nace con lo primero que ocurra: emisión de la factura, pago o entrega. En la importación, con el registro de la declaración de aduanas."},
-{m:"V",t:"ISLR e IVA",q:"Un contribuyente especial recibe una factura que no cumple los requisitos formales. ¿Cuánto IVA debe retener?",o:["0 %: no puede retener sobre una factura defectuosa","50 %","75 %","100 %"],c:3,e:"La retención general de IVA es del 75 %, y sube al 100 % cuando la factura no cumple los requisitos. Además, el crédito fiscal sin factura válida se pierde aunque la operación sea real."},
-{m:"VI",t:"VEN-NIF",q:"Un activo tiene un valor en libros de 1.000 y una base fiscal de 700. Con una tasa del 34 %, el impuesto diferido es…",o:["Activo diferido de 102","Pasivo diferido de 102","Pasivo diferido de 238","Pasivo diferido de 340"],c:1,e:"(1.000 − 700) × 34 % = 102. Como el valor contable del activo supera su base fiscal, en el futuro se pagará más impuesto: es un pasivo diferido (el ejemplo del curso: (800 − 600) × 34 % = 68). No cambia la determinación; el BA 11 permite a los SPE no reconocerlo."},
-{m:"VII",t:"Fiscalización",q:"¿Cuándo procede la determinación sobre base presuntiva (COT art. 143)?",o:["Siempre que el fiscal lo considere más rápido","De forma excepcional, si el contribuyente no aporta elementos y la Administración no puede obtenerlos","Cuando el contribuyente presenta declaraciones sustitutivas","Como regla general en contribuyentes especiales"],c:1,e:"La base cierta es la regla; la presuntiva es excepcional, exige motivación reforzada y no invierte la carga de la prueba. Si luego aparece la base cierta, prevalece (ver la sentencia Cervecería Polar, 1074/2018)."},
-{m:"VII",t:"Fiscalización",q:"La «plena fe» del acta de reparo (COT art. 194) cubre…",o:["Todo su contenido, incluidas las calificaciones jurídicas","Los hechos que el fiscal comprobó personalmente","Las inferencias derivadas de cruces electrónicos","Nada: el acta es un mero borrador"],c:1,e:"La plena fe cubre los hechos constatados y documentados por el funcionario, no las calificaciones jurídicas ni las inferencias, y no invierte la carga de la prueba. Un hallazgo por cruce electrónico igual debe motivarse."},
-{m:"VIII",t:"Sanciones",q:"Un reparo determina 65.000 en gastos no deducibles, con una tarifa del 34 %. El contribuyente se allana. ¿Cuánto paga de multa?",o:["2.210","6.630","19.500","22.100"],c:1,e:"Impuesto omitido: 65.000 × 34 % = 22.100. Con allanamiento (15 días hábiles), la multa es del 30 % del tributo omitido: 22.100 × 30 % = 6.630. Sin allanamiento: de 100 % a 300 % (término medio 200 %)."},
-{m:"VIII",t:"Sanciones",q:"En un mismo procedimiento concurren tres multas: 1.000, 400 y 200. Según el COT art. 82, la sanción total es…",o:["1.000","1.300","1.600","1.800"],c:1,e:"Concurrencia: la sanción más grave más la mitad de las demás: 1.000 + (400 + 200) ÷ 2 = 1.300. Ojo: las sanciones heterogéneas (multa, clausura, comiso) no se absorben, se suman."},
-{m:"IX",t:"Auditoría digital",q:"¿Qué cambia la auditoría tributaria digital respecto de la tradicional?",o:["Busca exactitud absoluta en lugar de razonabilidad","Permite revisar el 100 % de la población en lugar de una muestra","Sustituye el juicio profesional por el algoritmo","Elimina la necesidad de cadena de custodia"],c:1,e:"Sigue buscando razonabilidad, no exactitud (NIA 200), y la tecnología no sustituye el juicio profesional («el algoritmo sugiere, usted decide»). Lo nuevo: se puede revisar el 100 % de la población y hacer seguimiento en tiempo real."},
-{m:"IX",t:"Auditoría digital",q:"¿Cuál de estos NO es uno de los cuatro puntos de control digital del IVA vistos en la Unidad 3?",o:["ERP contra facturador","Facturas contra libros","Libros contra declaración","Declaración de ISLR contra estados financieros auditados"],c:3,e:"Los cuatro puntos son: ERP vs. facturador; facturas vs. libros; libros vs. declaración; facturador vs. declaración. Una diferencia sin explicar no se descarta por su monto."},
-{m:"IX",t:"Auditoría digital",q:"En el recorrido, el fiscal encuentra que los controles generales de TI (accesos, cambios) fallan. ¿Qué debe hacer?",o:["Confiar en los controles automáticos del ERP","Concluir la auditoría sin hallazgos","Ampliar las pruebas sustantivas, como recalcular el IVA al 100 %","Aplicar de inmediato la base presuntiva"],c:2,e:"Sin controles generales de TI, ningún control automático es confiable. Se evalúa primero el diseño; si falla, se amplían las pruebas sustantivas: recalcular el IVA al 100 %, revisar anulaciones sin soporte, asientos manuales y bajas de usuarios."}
-];
-const L="ABCD",K="seniat-practica-v1",list=document.getElementById("list");
-let A={};try{A=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}};
-list.innerHTML=Q.map((x,i)=>`<li class="q" id="q${i}"><div class="meta">Módulo ${x.m} · ${x.t}</div><h2>${x.q}</h2><div class="opts">${x.o.map((o,j)=>`<button type="button" id="q${i}o${j}" data-i="${i}" data-j="${j}"><b>${L[j]}</b><span>${o}</span></button>`).join("")}</div><div class="slot"></div></li>`).join("");
-function paint(i){
-  const x=Q[i],a=A[i],li=document.getElementById("q"+i),bs=li.querySelectorAll(".opts button");
-  bs.forEach((b,j)=>{b.disabled=a!==undefined;b.className=a===undefined?"":j===x.c?"ok":j===a?"no":""});
-  li.querySelector(".slot").innerHTML=a===undefined?"":`<div class="exp ${a===x.c?"":"bad"}"><strong>${a===x.c?"Correcto.":"Incorrecto: la respuesta es "+L[x.c]+"."}</strong>${x.e}</div>`;
+const T={I:"Ética",II:"Constitucional",III:"Administración",IV:"Obligación",V:"ISLR e IVA",VI:"VEN-NIF",VII:"Fiscalización",VIII:"Sanciones",IX:"Auditoría digital"};
+const B=window.BANCO||[],N=20,L="ABCD",K="seniat-practica-v2",list=document.getElementById("list");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+function newRound(){
+  let seen=new Set(S.seen||[]);
+  if(B.length-seen.size<N)seen=new Set();
+  const fresh=B.map((x,i)=>i).filter(i=>!seen.has(i));
+  const pick=[],mods=Object.keys(T);
+  for(const m of mix(mods)){const c=mix(fresh.filter(i=>B[i][0]===m&&!pick.includes(i)));pick.push(...c.slice(0,2))}
+  const rest=mix(fresh.filter(i=>!pick.includes(i)));
+  while(pick.length<N&&rest.length)pick.push(rest.pop());
+  const ids=pick.slice(0,N).sort((a,b)=>mods.indexOf(B[a][0])-mods.indexOf(B[b][0]));
+  ids.forEach(i=>seen.add(i));
+  S={ids,ord:ids.map(()=>mix([0,1,2,3])),ans:{},seen:[...seen],round:(S.round||0)+1};
+  save();
+}
+if(!Array.isArray(S.ids)||S.ids.length!==N||S.ids.some(i=>!B[i]))newRound();
+function render(){
+  list.innerHTML=S.ids.map((id,k)=>{const x=B[id];return `<li class="q" id="q${k}"><div class="meta">Módulo ${x[0]} · ${T[x[0]]}</div><h2>${esc(x[1])}</h2><div class="opts">${S.ord[k].map((o,j)=>`<button type="button" id="q${k}o${j}" data-k="${k}" data-o="${o}"><b>${L[j]}</b><span>${esc(x[2][o])}</span></button>`).join("")}</div><div class="slot"></div></li>`}).join("");
+  S.ids.forEach((x,k)=>paint(k));tally();
+  document.getElementById("round").textContent=`Ronda ${S.round} · ${S.seen.length} de ${B.length} preguntas del banco vistas`;
+}
+function paint(k){
+  const x=B[S.ids[k]],a=S.ans[k],li=document.getElementById("q"+k),bs=li.querySelectorAll(".opts button");
+  const ok=S.ord[k].indexOf(0);
+  bs.forEach(b=>{const o=+b.dataset.o;b.disabled=a!==undefined;b.className=a===undefined?"":o===0?"ok":o===a?"no":""});
+  li.querySelector(".slot").innerHTML=a===undefined?"":`<div class="exp ${a===0?"":"bad"}"><strong>${a===0?"Correcto.":"Incorrecto: la respuesta es "+L[ok]+"."}</strong>${esc(x[3])}</div>`;
 }
 function tally(){
-  const n=Object.keys(A).length,ok=Q.filter((x,i)=>A[i]===x.c).length;
-  document.getElementById("score").textContent=`${ok} / 20 correctas · ${n} respondidas`;
-  document.getElementById("meter").innerHTML=`<i style="width:${ok*5}%;background:#4fc0c9"></i><i style="width:${(n-ok)*5}%;background:#ff7a9c"></i>`;
-  const ms=[...new Set(Q.map(x=>x.m))];
-  document.getElementById("mods").innerHTML=ms.map(m=>{const ix=Q.map((x,i)=>i).filter(i=>Q[i].m===m);return `<span>Módulo ${m}: <b>${ix.filter(i=>A[i]===Q[i].c).length}/${ix.length}</b></span>`}).join("");
+  const n=Object.keys(S.ans).length,ok=Object.values(S.ans).filter(a=>a===0).length;
+  document.getElementById("score").textContent=`${ok} / ${N} correctas · ${n} respondidas`;
+  document.getElementById("meter").innerHTML=`<i style="width:${ok*100/N}%;background:#4fc0c9"></i><i style="width:${(n-ok)*100/N}%;background:#ff7a9c"></i>`;
+  const ms=[...new Set(S.ids.map(i=>B[i][0]))];
+  document.getElementById("mods").innerHTML=ms.map(m=>{const ks=S.ids.map((x,k)=>k).filter(k=>B[S.ids[k]][0]===m);return `<span>Módulo ${m}: <b>${ks.filter(k=>S.ans[k]===0).length}/${ks.length}</b></span>`}).join("");
   const end=document.getElementById("end");
-  end.style.display=n===20?"block":"none";
-  if(n===20){document.getElementById("endT").textContent=`Resultado: ${ok} de 20 (${ok*5} %)`;
-    const bad=Q.map((x,i)=>A[i]!==x.c?"Módulo "+x.m:null).filter(Boolean);
-    document.getElementById("endP").textContent=bad.length?"Repasa: "+[...new Set(bad)].join(", ")+".":"Sin errores. Listo para el examen.";}
+  end.style.display=n===N?"block":"none";
+  if(n===N){document.getElementById("endT").textContent=`Resultado: ${ok} de ${N} (${Math.round(ok*100/N)} %)`;
+    const bad=[...new Set(S.ids.filter((x,k)=>S.ans[k]!==0).map(i=>"Módulo "+B[i][0]))];
+    document.getElementById("endP").textContent=(bad.length?"Repasa: "+bad.join(", ")+". ":"Sin errores. ")+"La siguiente ronda trae 20 preguntas nuevas del banco.";}
 }
-list.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b||b.disabled)return;const i=+b.dataset.i;A[i]=+b.dataset.j;save();paint(i);tally();});
-const reset=()=>{A={};save();Q.forEach((x,i)=>paint(i));tally();window.scrollTo(0,0)};
-document.getElementById("reset").addEventListener("click",reset);
-document.getElementById("again").addEventListener("click",reset);
-Q.forEach((x,i)=>paint(i));tally();
+list.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b||b.disabled)return;const k=+b.dataset.k;S.ans[k]=+b.dataset.o;save();paint(k);tally();});
+const next=()=>{newRound();render();window.scrollTo(0,0)};
+document.getElementById("reset").addEventListener("click",next);
+document.getElementById("again").addEventListener("click",next);
+render();
 }
 </script>
 </body>
